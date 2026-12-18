@@ -1,0 +1,11 @@
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data from the legacy HTML/Ollama application.
+ai_chat_history.json
+counsel_history.json
+student_profile.json
+student_records.json
