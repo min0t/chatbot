@@ -24,6 +24,9 @@ class OpenRouterClientTests(unittest.TestCase):
         request = urlopen_mock.call_args.args[0]
         self.assertEqual(answer, "안녕하세요.")
         self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
+        title = request.get_header("X-title")
+        self.assertEqual(title, "Student Counseling Chatbot")
+        title.encode("latin-1")
         self.assertEqual(
             json.loads(request.data),
             {

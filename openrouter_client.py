@@ -45,7 +45,7 @@ def get_chat_completion(
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "X-Title": "학생 진로 상담 챗봇",
+            "X-Title": "Student Counseling Chatbot",
         },
         method="POST",
     )
