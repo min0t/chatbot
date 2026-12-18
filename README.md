@@ -1,8 +1,8 @@
 # 학생 진로 상담 챗봇
 
-Ollama 로컬 서버 대신 OpenRouter API를 사용하는 Streamlit 챗봇입니다. 기본 모델은
-OpenRouter의 무료 모델 라우터인 `openrouter/free`이며, 사용 가능한 무료 모델 중 하나로
-요청을 전달합니다. 무료 모델의 제공 여부와 사용량 제한은 바뀔 수 있습니다.
+`index.html`의 일반 AI 대화 화면과 `main.html`의 진로 상담 화면을 그대로 사용하고,
+Streamlit/OpenRouter로 대화 처리를 수행합니다. 기본 모델은 OpenRouter 무료 모델 라우터인
+`openrouter/free`입니다. 사용 가능한 무료 모델과 이용 제한은 바뀔 수 있습니다.
 
 ## 로컬 실행
 
@@ -36,6 +36,8 @@ streamlit run streamlit_app.py
 
 - 진로 상담 모드에서는 사용자가 입력한 프로필이 대화와 함께 OpenRouter 및 선택된
   모델 제공자에게 전송됩니다. 일반 대화 모드에서는 프로필을 전송하지 않습니다.
+- 학번과 이름은 조회하거나 저장하지 않습니다. 기존 HTML의 프로필은 현재 세션에만
+  저장되며, 학생별 영구 기록은 사용하지 않습니다.
 - 실명, 학번, 연락처, 건강 정보 등 식별 가능하거나 민감한 정보는 입력하지 마세요.
 - 프로필과 대화는 Streamlit 서버 메모리에 현재 접속 세션 동안만 보관되며 앱 서버 파일이나
   영구 데이터베이스에는 저장되지 않습니다. 세션이 종료되거나 앱이 재시작되면 사라집니다.
@@ -45,8 +47,9 @@ streamlit run streamlit_app.py
 ## 테스트
 
 ```powershell
-python -m unittest -v test_openrouter_client.py
+python -m unittest -v
 ```
 
-이 저장소에 남아 있는 HTML 파일과 `counsel_server.py`는 이전 Ollama 프로그램의 파일이며,
-Streamlit Cloud 배포에는 사용되지 않습니다. 앱은 `streamlit_app.py`에서 시작합니다.
+`index.html`과 `main.html`은 화면 템플릿으로 사용됩니다. 앱은
+`streamlit_app.py`에서 시작하고 화면과 Streamlit 간 연결은 `html_chat_ui.py`가 담당합니다.
+`counsel_server.py`는 이전 Ollama 프로그램의 파일이며 Streamlit Cloud에서는 실행하지 않습니다.
